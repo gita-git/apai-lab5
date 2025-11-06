@@ -1,0 +1,38 @@
+# Portable Makefile for Tiny Transformers (without PULP SDK)
+
+CC = gcc
+CFLAGS = -O2 -g -Wall -Wno-unused-result -I. -DNUM_CORES=1
+LDFLAGS = -lm
+
+# Use portable implementations
+SOURCES = portable_main.c \
+          conf_and_weights_fp16.c \
+          Tokenizer.c \
+          Sampler.c \
+          portable_MHSA.c \
+          portable_pulp_funcs.c \
+          net_utils.c \
+          net.c
+
+OBJECTS = $(SOURCES:.c=.o)
+
+TARGET = tiny_transformers
+
+.PHONY: all clean
+
+all: $(TARGET)
+
+$(TARGET): $(OBJECTS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+	@echo ""
+	@echo "Build successful! Run with: ./$(TARGET)"
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJECTS) $(TARGET)
+	@echo "Clean complete"
+
+run: $(TARGET)
+	./$(TARGET)

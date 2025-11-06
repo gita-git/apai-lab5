@@ -1,0 +1,19 @@
+gcc -O2 -g -Wall -Wno-unused-result -I. -DNUM_CORES=1 -c net_utils.c -o net_utils.o
+In file included from pmsis.h:5,
+                 from net.h:1,
+                 from net_utils.c:2:
+portable_compat.h: In function ‘pi_cl_dma_memcpy’:
+portable_compat.h:59:12: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+   59 |     memcpy((void*)cmd->loc, (void*)cmd->ext, cmd->size);
+      |            ^
+portable_compat.h:59:29: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+   59 |     memcpy((void*)cmd->loc, (void*)cmd->ext, cmd->size);
+      |                             ^
+net_utils.c: In function ‘rope_parallelized_fp16_cl’:
+net_utils.c:81:24: error: implicit declaration of function ‘fastexp_gist_fp16’ [-Wimplicit-function-declaration]
+   81 |     fp16 freq = 1.0f / fastexp_gist_fp16(9.21034037198 * head_dim / (float)head_size);
+      |                        ^~~~~~~~~~~~~~~~~
+net_utils.c:91:8: error: implicit declaration of function ‘cordic_cos_sin_fp16’ [-Wimplicit-function-declaration]
+   91 |        cordic_cos_sin_fp16(val, &fcr, &fci);
+      |        ^~~~~~~~~~~~~~~~~~~
+make: *** [Makefile.portable:31: net_utils.o] Error 1
